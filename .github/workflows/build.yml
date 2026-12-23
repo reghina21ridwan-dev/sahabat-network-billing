@@ -1,4 +1,3 @@
-
 name: Build Sahabat Network APK
 
 on:
@@ -32,7 +31,11 @@ jobs:
       - name: Extract project
         run: |
           unzip SahabatNetworkBilling-Android-Source.zip
+
+      - name: Align Kotlin JVM target
+        run: |
           cd SahabatNetworkBilling-Android
+          printf "\ntasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {\n    kotlinOptions {\n        jvmTarget = '1.8'\n    }\n}\n" >> app/build.gradle
 
       - name: Build APK
         run: |
